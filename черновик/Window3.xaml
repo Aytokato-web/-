@@ -1,0 +1,295 @@
+<Window x:Class="черновик.Window3"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:черновик"
+        mc:Ignorable="d"
+        Title="Задачи"
+        MinWidth="1280"
+        MinHeight="800"
+        WindowState="Maximized"
+        ResizeMode="CanResize"
+        Background="#F5F7FA"
+        WindowStartupLocation="CenterScreen">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="230"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Column="0" Background="#192A4D">
+            <DockPanel LastChildFill="True">
+                <StackPanel DockPanel.Dock="Top">
+                    <StackPanel Orientation="Horizontal" Margin="16,16,16,24">
+                        <Image Source="/logo.png" Width="58" Height="58"/>
+                        <TextBlock FontSize="24"
+                                   Text="Secre Work"
+                                   Foreground="White"
+                                   VerticalAlignment="Center"
+                                   Margin="10,0,0,0"/>
+                    </StackPanel>
+
+                    <StackPanel Margin="12,0">
+                        <Button Height="50"
+                                Background="#192A4D"
+                                Foreground="White"
+                                BorderThickness="0"
+                                Click="btn3">
+                            <StackPanel Orientation="Horizontal">
+                                <Image Source="/house2.png" Width="32" Height="24"/>
+                                <TextBlock Text="Главная" VerticalAlignment="Center" FontSize="16" Margin="12,0,0,0"/>
+                            </StackPanel>
+                        </Button>
+                        <Button Height="50"
+                                Background="#192A4D"
+                                Foreground="White"
+                                BorderThickness="0"
+                                Click="btn21">
+                            <StackPanel Orientation="Horizontal">
+                                <Image Source="/people.png" Width="32" Height="32"/>
+                                <TextBlock Text="Сотрудники" VerticalAlignment="Center" FontSize="16" Margin="12,0,0,0"/>
+                            </StackPanel>
+                        </Button>
+                        <Button Height="50"
+                                Background="#243A68"
+                                Foreground="White"
+                                BorderThickness="0">
+                            <StackPanel Orientation="Horizontal">
+                                <Image Source="/zadahi1.png" Width="32" Height="32"/>
+                                <TextBlock Text="Задачи" VerticalAlignment="Center" FontSize="16" Margin="12,0,0,0"/>
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                </StackPanel>
+
+                <Button DockPanel.Dock="Bottom"
+                        Height="50"
+                        Margin="12,0,12,16"
+                        Background="#192A4D"
+                        Foreground="White"
+                        BorderThickness="0"
+                        Click="btn1">
+                    <StackPanel Orientation="Horizontal">
+                        <Image Source="/vahod.png" Width="32" Height="32"/>
+                        <TextBlock Text="Выйти" VerticalAlignment="Center" FontSize="16" Margin="12,0,0,0"/>
+                    </StackPanel>
+                </Button>
+            </DockPanel>
+        </Border>
+
+        <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto">
+            <Grid Margin="24">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <Border Grid.Row="0"
+                        Background="White"
+                        CornerRadius="18"
+                        Padding="24"
+                        Margin="0,0,0,20">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel>
+                            <TextBlock Text="Проверка задач и отчётов сотрудников"
+                                       FontSize="28"
+                                       FontWeight="Bold"
+                                       Foreground="#192A4D"
+                                       TextWrapping="Wrap"/>
+                            <TextBlock Text="Здесь администратор и менеджер видят все задачи, открывают отчёты сотрудников, принимают решение и при необходимости удаляют файл."
+                                       Margin="0,10,0,0"
+                                       FontSize="15"
+                                       Foreground="#475569"
+                                       TextWrapping="Wrap"
+                                       MaxWidth="780"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="1" HorizontalAlignment="Right">
+                            <TextBlock x:Name="txtCurrentUser"
+                                       FontSize="16"
+                                       FontWeight="SemiBold"
+                                       Foreground="#192A4D"
+                                       HorizontalAlignment="Right"/>
+                            <WrapPanel Margin="0,16,0,0" HorizontalAlignment="Right">
+                                <Button Content="Добавить задачу"
+                                        Width="170"
+                                        Height="40"
+                                        Background="#192A4D"
+                                        Foreground="White"
+                                        BorderThickness="0"
+                                        Margin="0,0,10,0"
+                                        Click="AddTask_Click"/>
+                                <Button Content="Удалить задачу"
+                                        Width="170"
+                                        Height="40"
+                                        Background="#C62828"
+                                        Foreground="White"
+                                        BorderThickness="0"
+                                        Click="DeleteTask_Click"/>
+                            </WrapPanel>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <Border Grid.Row="1"
+                        Background="White"
+                        CornerRadius="18"
+                        Padding="24"
+                        Margin="0,0,0,20">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="6*"/>
+                            <ColumnDefinition Width="5*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Margin="0,0,24,0">
+                            <TextBlock Text="Панель проверки отчёта"
+                                       FontSize="24"
+                                       FontWeight="Bold"
+                                       Foreground="#192A4D"/>
+                            <TextBlock Text="Выберите задачу из таблицы ниже. После этого можно открыть файл, удалить вложение или принять решение по задаче."
+                                       Margin="0,8,0,16"
+                                       FontSize="14"
+                                       Foreground="#64748B"
+                                       TextWrapping="Wrap"/>
+                            <Border Background="#F8FAFC"
+                                    BorderBrush="#E2E8F0"
+                                    BorderThickness="1"
+                                    CornerRadius="14"
+                                    Padding="16">
+                                <StackPanel>
+                                    <TextBlock x:Name="txtSelectedTaskReview"
+                                               FontSize="15"
+                                               FontWeight="SemiBold"
+                                               Foreground="#1E293B"
+                                               TextWrapping="Wrap"
+                                               Text="Задача пока не выбрана."/>
+                                    <TextBlock x:Name="txtSelectedReportMeta"
+                                               Margin="0,10,0,0"
+                                               FontSize="14"
+                                               Foreground="#475569"
+                                               TextWrapping="Wrap"
+                                               Text="Информация по файлу появится после выбора задачи."/>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="1">
+                            <TextBlock Text="Комментарий для сотрудника"
+                                       FontSize="15"
+                                       FontWeight="SemiBold"
+                                       Foreground="#1E293B"/>
+                            <TextBox x:Name="txtReviewComment"
+                                     Margin="0,8,0,0"
+                                     Height="96"
+                                     TextWrapping="Wrap"
+                                     AcceptsReturn="True"
+                                     VerticalScrollBarVisibility="Auto"/>
+                            <WrapPanel Margin="0,16,0,0">
+                                <Button x:Name="btnOpenReport"
+                                        Content="Открыть файл"
+                                        Width="135"
+                                        Height="38"
+                                        Background="#2563EB"
+                                        Foreground="White"
+                                        BorderThickness="0"
+                                        Margin="0,0,10,10"
+                                        Click="OpenReport_Click"/>
+                                <Button x:Name="btnDeleteReport"
+                                        Content="Удалить файл"
+                                        Width="135"
+                                        Height="38"
+                                        Background="#64748B"
+                                        Foreground="White"
+                                        BorderThickness="0"
+                                        Margin="0,0,10,10"
+                                        Click="DeleteReport_Click"/>
+                                <Button x:Name="btnApproveTask"
+                                        Content="Одобрить"
+                                        Width="120"
+                                        Height="38"
+                                        Background="#15803D"
+                                        Foreground="White"
+                                        BorderThickness="0"
+                                        Margin="0,0,10,10"
+                                        Click="ApproveTask_Click"/>
+                                <Button x:Name="btnRevisionTask"
+                                        Content="На доработку"
+                                        Width="145"
+                                        Height="38"
+                                        Background="#D97706"
+                                        Foreground="White"
+                                        BorderThickness="0"
+                                        Margin="0,0,10,10"
+                                        Click="ReturnForRevision_Click"/>
+                                <Button x:Name="btnRejectTask"
+                                        Content="Не выполнена"
+                                        Width="145"
+                                        Height="38"
+                                        Background="#B91C1C"
+                                        Foreground="White"
+                                        BorderThickness="0"
+                                        Margin="0,0,10,10"
+                                        Click="RejectTask_Click"/>
+                            </WrapPanel>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <Border Grid.Row="2"
+                        Background="White"
+                        CornerRadius="18"
+                        Padding="24">
+                    <StackPanel>
+                        <TextBlock Text="Список задач"
+                                   FontSize="24"
+                                   FontWeight="Bold"
+                                   Foreground="#192A4D"/>
+                        <TextBlock Text="Таблица растягивается на всю доступную ширину, поэтому окно корректно выглядит на разных мониторах."
+                                   Margin="0,8,0,16"
+                                   FontSize="14"
+                                   Foreground="#64748B"/>
+
+                        <DataGrid x:Name="tasksGrid"
+                                  AutoGenerateColumns="False"
+                                  IsReadOnly="True"
+                                  HeadersVisibility="Column"
+                                  RowHeight="38"
+                                  FontSize="14"
+                                  Background="White"
+                                  MinHeight="360"
+                                  SelectionChanged="TasksGrid_SelectionChanged">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="70"/>
+                                <DataGridTextColumn Header="Сотрудник" Binding="{Binding AssignedToName}" Width="11*"/>
+                                <DataGridTextColumn Header="Кто назначил" Binding="{Binding CreatedByLogin}" Width="9*"/>
+                                <DataGridTextColumn Header="Название" Binding="{Binding Title}" Width="11*"/>
+                                <DataGridTextColumn Header="Описание задачи" Binding="{Binding Description}" Width="17*"/>
+                                <DataGridTextColumn Header="Срок выполнения" Binding="{Binding DueDate}" Width="9*"/>
+                                <DataGridTextColumn Header="Статус" Binding="{Binding Status}" Width="9*"/>
+                                <DataGridTextColumn Header="Отчёт" Binding="{Binding ReportStatus}" Width="10*"/>
+                                <DataGridTextColumn Header="Отправлен" Binding="{Binding ReportSubmittedAt}" Width="10*"/>
+                                <DataGridTextColumn Header="Файл отчёта" Binding="{Binding ReportFileName}" Width="11*"/>
+                                <DataGridTextColumn Header="Комментарий" Binding="{Binding ReviewComment}" Width="14*"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+
+                        <TextBlock x:Name="txtTasksEmpty"
+                                   Margin="0,12,0,0"
+                                   Foreground="#C2410C"
+                                   FontSize="14"
+                                   Visibility="Collapsed"
+                                   Text="Задачи пока не найдены."/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </ScrollViewer>
+    </Grid>
+</Window>

@@ -1,0 +1,202 @@
+<Window x:Class="черновик.Window2"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:черновик"
+        mc:Ignorable="d"
+        Title="Сотрудники"
+        MinWidth="1280"
+        MinHeight="800"
+        WindowState="Maximized"
+        ResizeMode="CanResize"
+        Background="#F5F7FA"
+        WindowStartupLocation="CenterScreen">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="230"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Column="0" Background="#192A4D">
+            <DockPanel LastChildFill="True">
+                <StackPanel DockPanel.Dock="Top">
+                    <StackPanel Orientation="Horizontal" Margin="16,16,16,24">
+                        <Image Source="/logo.png" Width="58" Height="58"/>
+                        <TextBlock FontSize="24"
+                                   Text="Secre Work"
+                                   Foreground="White"
+                                   VerticalAlignment="Center"
+                                   Margin="10,0,0,0"/>
+                    </StackPanel>
+
+                    <StackPanel Margin="12,0">
+                        <Button Height="50"
+                                Background="#192A4D"
+                                Foreground="White"
+                                BorderThickness="0"
+                                Click="btn3">
+                            <StackPanel Orientation="Horizontal">
+                                <Image Source="/house2.png" Width="32" Height="24"/>
+                                <TextBlock Text="Главная" VerticalAlignment="Center" FontSize="16" Margin="12,0,0,0"/>
+                            </StackPanel>
+                        </Button>
+
+                        <Button Height="50"
+                                Background="#243A68"
+                                Foreground="White"
+                                BorderThickness="0"
+                                Click="btn21">
+                            <StackPanel Orientation="Horizontal">
+                                <Image Source="/people.png" Width="32" Height="32"/>
+                                <TextBlock Text="Сотрудники" VerticalAlignment="Center" FontSize="16" Margin="12,0,0,0"/>
+                            </StackPanel>
+                        </Button>
+
+                        <Button Height="50"
+                                Background="#192A4D"
+                                Foreground="White"
+                                BorderThickness="0"
+                                Click="btn4">
+                            <StackPanel Orientation="Horizontal">
+                                <Image Source="/zadahi1.png" Width="32" Height="32"/>
+                                <TextBlock Text="Задачи" VerticalAlignment="Center" FontSize="16" Margin="12,0,0,0"/>
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                </StackPanel>
+                <Button DockPanel.Dock="Bottom"
+                        Background="#192A4D"
+                        Foreground="White"
+                        BorderThickness="0"
+                        Click="btn1" Height="50">
+                    <StackPanel Orientation="Horizontal">
+                        <Image Source="/vahod.png" Width="32" Height="32"/>
+                        <TextBlock Text="Выйти" VerticalAlignment="Center" FontSize="16" Margin="12,0,0,0"/>
+                    </StackPanel>
+                </Button>
+            </DockPanel>
+        </Border>
+
+        <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto">
+            <Grid Margin="24">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <Border Grid.Row="0"
+                        Background="White"
+                        CornerRadius="18"
+                        Padding="24"
+                        Margin="0,0,0,20">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel>
+                            <TextBlock Text="Сотрудники"
+                                       FontSize="28"
+                                       FontWeight="Bold"
+                                       Foreground="#192A4D"/>
+                            <TextBlock Text="Здесь отображаются сотрудники, их должности, статус входа в систему и количество задач."
+                                       Margin="0,10,0,0"
+                                       FontSize="15"
+                                       Foreground="#475569"
+                                       TextWrapping="Wrap"
+                                       MaxWidth="760"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="1" HorizontalAlignment="Right">
+                            <TextBlock x:Name="txtCurrentUser"
+                                       FontSize="16"
+                                       FontWeight="SemiBold"
+                                       Foreground="#192A4D"
+                                       HorizontalAlignment="Right"/>
+                            <WrapPanel Margin="0,16,0,0" HorizontalAlignment="Right">
+                                <Button Content="+ Добавить сотрудника"
+                                        Width="210"
+                                        Height="42"
+                                        Margin="0,0,10,0"
+                                        Background="#3B82F6"
+                                        Foreground="White"
+                                        FontSize="14"
+                                        FontWeight="SemiBold"
+                                        BorderThickness="0"
+                                        Click="AddEmployeeButton_Click"/>
+                                <Button Content="Удалить сотрудника"
+                                        Width="210"
+                                        Height="42"
+                                        Background="#EF4444"
+                                        Foreground="White"
+                                        FontSize="14"
+                                        FontWeight="SemiBold"
+                                        BorderThickness="0"
+                                        Click="DeleteEmployee_Click"/>
+                            </WrapPanel>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <Border Grid.Row="1"
+                        Background="White"
+                        CornerRadius="18"
+                        Padding="24">
+                    <StackPanel>
+                        <TextBlock Text="Список сотрудников"
+                                   FontSize="24"
+                                   FontWeight="Bold"
+                                   Foreground="#192A4D"/>
+                      
+
+                        <ListView Name="EmployeeListView"
+                                  MinHeight="420"
+                                  BorderThickness="0">
+                            <ListView.ItemContainerStyle>
+                                <Style TargetType="ListViewItem">
+                                    <Setter Property="Padding" Value="6"/>
+                                    <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                                </Style>
+                            </ListView.ItemContainerStyle>
+                            <ListView.View>
+                                <GridView AllowsColumnReorder="False">
+                                    <GridViewColumn Header="Фото" Width="70">
+                                        <GridViewColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <Border Width="48"
+                                                        Height="48"
+                                                        CornerRadius="24"
+                                                        Background="#E2E8F0"
+                                                        ClipToBounds="True"
+                                                        HorizontalAlignment="Center"
+                                                        VerticalAlignment="Center">
+                                                    <Image Width="48" Height="48" Stretch="Fill" Source="{Binding Photo}"/>
+                                                </Border>
+                                            </DataTemplate>
+                                        </GridViewColumn.CellTemplate>
+                                    </GridViewColumn>
+                                    <GridViewColumn Header="ФИО" DisplayMemberBinding="{Binding Name}" Width="220"/>
+                                    <GridViewColumn Header="Должность" DisplayMemberBinding="{Binding Position}" Width="180"/>
+                                    <GridViewColumn Header="Email" DisplayMemberBinding="{Binding Email}" Width="220"/>
+                                    <GridViewColumn Header="Статус" DisplayMemberBinding="{Binding Status}" Width="140"/>
+                                    <GridViewColumn Header="Последний вход" DisplayMemberBinding="{Binding LastLogin}" Width="170"/>
+                                    <GridViewColumn Header="Завершено задач" DisplayMemberBinding="{Binding TasksCompleted}" Width="130"/>
+                                    <GridViewColumn Header="Всего задач" DisplayMemberBinding="{Binding TotalTasks}" Width="120"/>
+                                </GridView>
+                            </ListView.View>
+                        </ListView>
+
+                        <TextBlock x:Name="txtEmployeesEmpty"
+                                   Margin="0,12,0,0"
+                                   Foreground="#C2410C"
+                                   FontSize="14"
+                                   Visibility="Collapsed"
+                                   Text="Сотрудники пока не добавлены."/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </ScrollViewer>
+    </Grid>
+</Window>
